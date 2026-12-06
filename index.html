@@ -105,7 +105,7 @@
       background: var(--primary);
       color: #fff;
       width: 100%;
-      margin-top: 14px;
+      margin-top: 16px;
       padding: 14px 20px;
     }
 
@@ -190,15 +190,65 @@
       color: var(--err-text);
     }
 
-    .feedback {
-      margin-top: 16px;
-      padding: 14px 16px;
-      border-radius: 12px;
-      background: #f1f5f9;
+    /* 置中彈跳視窗（作答後直接跳出，不需下滑） */
+    .popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
       display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
     }
 
-    .feedback.show { display: block; }
+    .popup-overlay.show {
+      display: flex;
+      animation: fadeIn 0.16s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .popup-box {
+      width: 100%;
+      max-width: 540px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 24px 22px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+      border: 3px solid var(--primary);
+    }
+
+    .popup-box.is-wrong {
+      border-color: #dc2626;
+    }
+
+    .popup-status {
+      font-size: 1.35em;
+      font-weight: 800;
+      margin-bottom: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+    }
+
+    .popup-status.ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .popup-status.err {
+      background: var(--err-bg);
+      color: var(--err-text);
+    }
+
+    .popup-explain {
+      font-size: 1em;
+      color: var(--text);
+      margin: 12px 0 6px;
+    }
 
     .certificate {
       border: 3px dashed var(--primary);
@@ -249,8 +299,6 @@
         <span class="badge" id="qTag">單元 1</span>
         <div class="question-title" id="qText">載入中...</div>
         <div class="options" id="optionsBox"></div>
-        <div class="feedback" id="feedbackBox"></div>
-        <button class="btn btn-primary" id="nextBtn" type="button" style="display:none;" onclick="nextQuestion()">下一題 →</button>
       </div>
 
       <div id="resultArea" style="display:none;"></div>
@@ -259,6 +307,15 @@
     <footer>
       © 無心農場／劉惠敏 版權所有｜僅供食農教育推廣與課程學員使用，未經授權請勿翻印或商業使用
     </footer>
+  </div>
+
+  <!-- 作答即時彈跳視窗 -->
+  <div class="popup-overlay" id="resultPopup" role="dialog" aria-modal="true">
+    <div class="popup-box" id="popupBox">
+      <div class="popup-status" id="popupStatus"></div>
+      <div class="popup-explain" id="popupExplain"></div>
+      <button class="btn btn-primary" id="popupNextBtn" type="button" onclick="nextQuestion()">下一題 →</button>
+    </div>
   </div>
 
   <script>
@@ -396,15 +453,12 @@
 
     function renderQuestion() {
       answered = false;
+      document.getElementById("resultPopup").classList.remove("show");
+
       const q = QUESTIONS[currentIdx];
       document.getElementById("qProgress").textContent = `${currentIdx + 1} / ${QUESTIONS.length}`;
       document.getElementById("qTag").textContent = q.tag;
       document.getElementById("qText").textContent = q.question;
-
-      const fb = document.getElementById("feedbackBox");
-      fb.className = "feedback";
-      fb.innerHTML = "";
-      document.getElementById("nextBtn").style.display = "none";
 
       const box = document.getElementById("optionsBox");
       box.innerHTML = "";
@@ -426,84 +480,36 @@
       const allBtns = document.querySelectorAll(".option-btn");
       allBtns.forEach(b => (b.disabled = true));
 
-      const fb = document.getElementById("feedbackBox");
-      fb.classList.add("show");
+      const popup = document.getElementById("resultPopup");
+      const popupBox = document.getElementById("popupBox");
+      const popupStatus = document.getElementById("popupStatus");
+      const popupExplain = document.getElementById("popupExplain");
+      const popupNextBtn = document.getElementById("popupNextBtn");
 
       if (idx === q.answerIndex) {
         correctCount++;
         score += POINTS_PER_QUESTION;
         document.getElementById("scoreText").textContent = score;
         clickedBtn.classList.add("correct");
-        fb.innerHTML = `<strong>✅ 答對了（+${POINTS_PER_QUESTION} 分）！</strong><br>${q.explain}`;
+
+        popupBox.classList.remove("is-wrong");
+        popupStatus.className = "popup-status ok";
+        popupStatus.textContent = `✅ 答對了！（+${POINTS_PER_QUESTION} 分）`;
       } else {
         clickedBtn.classList.add("wrong");
         allBtns[q.answerIndex].classList.add("correct");
-        fb.innerHTML = `<strong>💡 再接再厲！正確答案是 ${String.fromCharCode(65 + q.answerIndex)}</strong><br>${q.explain}`;
+
+        popupBox.classList.add("is-wrong");
+        popupStatus.className = "popup-status err";
+        popupStatus.textContent = `❌ 答錯了！正確答案是 ${String.fromCharCode(65 + q.answerIndex)}`;
       }
 
-      const nextBtn = document.getElementById("nextBtn");
-      nextBtn.style.display = "block";
-      nextBtn.textContent = currentIdx === QUESTIONS.length - 1 ? "查看完賽成績 →" : "下一題 →";
+      popupExplain.textContent = q.explain;
+      popupNextBtn.textContent = currentIdx === QUESTIONS.length - 1 ? "查看完賽成績 →" : "下一題 →";
+      popup.classList.add("show");
     }
 
     function nextQuestion() {
+      document.getElementById("resultPopup").classList.remove("show");
       if (currentIdx < QUESTIONS.length - 1) {
         currentIdx++;
-        renderQuestion();
-      } else {
-        showResult();
-      }
-    }
-
-    function showResult() {
-      clearInterval(timerId);
-      const nameVal = document.getElementById("playerName").value.trim() || "食農闖關學員";
-      const timeStr = formatTime(secondsElapsed);
-      const finishedAt = new Date().toLocaleString("zh-TW");
-      const maxScore = QUESTIONS.length * POINTS_PER_QUESTION;
-
-      document.getElementById("stageArea").style.display = "none";
-      const res = document.getElementById("resultArea");
-      res.style.display = "block";
-
-      const summaryText = `【食農生活闖關成績（單元 1–3）】姓名：${nameVal}｜答對：${correctCount}/${QUESTIONS.length} 題（${score}/${maxScore} 分）｜花費時間：${timeStr}｜完成時間：${finishedAt}`;
-
-      res.innerHTML = `
-        <span class="badge">🎉 單元 1–3 闖關完成</span>
-        <h2>完賽成績紀錄單</h2>
-        <div class="certificate" id="certCard">
-          <p><strong>學員姓名：</strong>${escapeHtml(nameVal)}</p>
-          <p><strong>答對題數：</strong>${correctCount} / ${QUESTIONS.length} 題</p>
-          <p><strong>總得分：</strong>${score} / ${maxScore} 分</p>
-          <p><strong>闖關用時：</strong>${timeStr}</p>
-          <p><strong>完成時刻：</strong>${finishedAt}</p>
-          <p style="margin-bottom:0; color:#52606d; font-size:0.88em;">無心農場／劉惠敏 食農教育互動問答</p>
-        </div>
-        <div class="share-box">
-          <button class="btn btn-accent" type="button" onclick="copyResult(\`${escapeJs(summaryText)}\`)">📋 複製成績文字（可貼到 LINE）</button>
-          <button class="btn btn-secondary" type="button" onclick="location.reload()">🔄 再玩一次</button>
-        </div>
-        <p id="copyMsg" style="color:#166534; font-weight:700; margin-top:8px;"></p>
-      `;
-    }
-
-    function copyResult(text) {
-      navigator.clipboard.writeText(text).then(() => {
-        document.getElementById("copyMsg").textContent = "已複製成績文字，可直接貼到 LINE 群組分享（也可直接手機截圖傳送）！";
-      }).catch(() => {
-        document.getElementById("copyMsg").textContent = "請直接手機截圖此畫面，或長按上方成績文字複製分享。";
-      });
-    }
-
-    function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-    }
-
-    function escapeJs(str) {
-      return str.replace(/\\/g, "\\\\").replace(/`/g, "\\`").replace(/\$/g, "\\$");
-    }
-
-    renderQuestion();
-  </script>
-</body>
-</html>
