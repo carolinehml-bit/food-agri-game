@@ -513,3 +513,61 @@
       document.getElementById("resultPopup").classList.remove("show");
       if (currentIdx < QUESTIONS.length - 1) {
         currentIdx++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      clearInterval(timerId);
+      const nameVal = document.getElementById("playerName").value.trim() || "食農闖關學員";
+      const timeStr = formatTime(secondsElapsed);
+      const finishedAt = new Date().toLocaleString("zh-TW");
+      const maxScore = QUESTIONS.length * POINTS_PER_QUESTION;
+
+      document.getElementById("stageArea").style.display = "none";
+      const res = document.getElementById("resultArea");
+      res.style.display = "block";
+
+      const summaryText = `【食農生活闖關成績（單元 1–3）】姓名：${nameVal}｜答對：${correctCount}/${QUESTIONS.length} 題（${score}/${maxScore} 分）｜花費時間：${timeStr}｜完成時間：${finishedAt}`;
+
+      res.innerHTML = `
+        <span class="badge">🎉 單元 1–3 闖關完成</span>
+        <h2>完賽成績紀錄單</h2>
+        <div class="certificate" id="certCard">
+          <p><strong>學員姓名：</strong>${escapeHtml(nameVal)}</p>
+          <p><strong>答對題數：</strong>${correctCount} / ${QUESTIONS.length} 題</p>
+          <p><strong>總得分：</strong>${score} / ${maxScore} 分</p>
+          <p><strong>闖關用時：</strong>${timeStr}</p>
+          <p><strong>完成時刻：</strong>${finishedAt}</p>
+          <p style="margin-bottom:0; color:#52606d; font-size:0.88em;">無心農場／劉惠敏 食農教育互動問答</p>
+        </div>
+        <div class="share-box">
+          <button class="btn btn-accent" type="button" onclick="copyResult(\`${escapeJs(summaryText)}\`)">📋 複製成績文字（可貼到 LINE）</button>
+          <button class="btn btn-secondary" type="button" onclick="location.reload()">🔄 再玩一次</button>
+        </div>
+        <p id="copyMsg" style="color:#166534; font-weight:700; margin-top:8px;"></p>
+      `;
+    }
+
+    function copyResult(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        document.getElementById("copyMsg").textContent = "已複製成績文字，可直接貼到 LINE 群組分享（也可直接手機截圖傳送）！";
+      }).catch(() => {
+        document.getElementById("copyMsg").textContent = "請直接手機截圖此畫面，或長按上方成績文字複製分享。";
+      });
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function escapeJs(str) {
+      return str.replace(/\\/g, "\\\\").replace(/`/g, "\\`").replace(/\$/g, "\\$");
+    }
+
+    renderQuestion();
+  </script>
+</body>
+</html>
