@@ -1,585 +1,509 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>樂齡食農教育：從餐桌愛上土地</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>食農生活闖關互動問答（單元 1–3）｜無心農場／劉惠敏</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f6f9f4;
+      --card: #ffffff;
+      --primary: #2d6a4f;
+      --primary-dark: #1b4332;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --err-bg: #fee2e2;
+      --err-text: #991b1b;
+      --text: #1f2933;
+      --muted: #52606d;
+      --radius: 16px;
+      --base-size: 20px;
+    }
+
+    body.large-font {
+      --base-size: 24px;
+    }
+
+    * { box-sizing: border-box; }
+
     body {
-      font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
-      background-color: #18221e;
-      color: #1F2421;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-height: 100vh;
-      padding: 16px;
-    }
-    .toolbar {
-      width: 100%;
-      max-width: 1280px;
-      background: #23332d;
-      color: #FAF8F5;
-      padding: 12px 24px;
-      border-radius: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      border: 1px solid #3c544b;
-    }
-    .toolbar-title { font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
-    .toolbar-controls { display: flex; align-items: center; gap: 12px; }
-    .nav-btn {
-      background: #2D6A4F;
-      color: #fff;
-      border: none;
-      padding: 10px 20px;
-      border-radius: 8px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .nav-btn:hover { background: #40916C; }
-    .nav-btn:disabled { background: #4b5954; cursor: not-allowed; opacity: 0.6; }
-    .page-indicator { font-size: 18px; font-weight: 700; min-width: 90px; text-align: center; }
-
-    .stage-wrapper {
-      width: 100%;
-      max-width: 1280px;
-      background: #FAF8F5;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 3px solid #2D6A4F;
-      display: flex;
-      flex-direction: column;
-    }
-    .slide-view {
-      display: none;
-      flex-direction: column;
-      min-height: 600px;
-      padding: 36px 56px 24px 56px;
-      background: #FAF8F5;
-      position: relative;
-    }
-    .slide-view.active { display: flex; }
-    .slide-view.dark-theme { background: #1C352D; color: #FAF8F5; }
-
-    .tag {
-      display: inline-block;
-      font-size: 16px;
-      font-weight: 700;
-      color: #E07A5F;
-      letter-spacing: 1.5px;
-      margin-bottom: 8px;
-    }
-    .slide-title {
-      font-size: 35px;
-      font-weight: 900;
-      line-height: 1.25;
-      margin-bottom: 20px;
-      border-bottom: 3px solid #E5E0D8;
-      padding-bottom: 12px;
-    }
-    .dark-theme .slide-title { border-bottom-color: #2D6A4F; }
-
-    .content-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 32px;
-      flex-grow: 1;
-      align-items: center;
-    }
-    .visual-box {
-      background: #F2EFE9;
-      border: 2px solid #D4A373;
-      border-radius: 16px;
-      padding: 24px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 280px;
-    }
-    .dark-theme .visual-box {
-      background: #25453b;
-      border-color: #40916C;
-    }
-    .visual-svg { width: 140px; height: 140px; margin-bottom: 12px; }
-    .visual-caption { font-size: 20px; font-weight: 700; color: #2D6A4F; }
-    .dark-theme .visual-caption { color: #FAF8F5; }
-
-    .points-list { list-style: none; font-size: 21px; line-height: 1.65; }
-    .points-list li { margin-bottom: 12px; padding-left: 28px; position: relative; }
-    .points-list li::before {
-      content: "●";
-      color: #E07A5F;
-      position: absolute;
-      left: 0;
-      font-size: 18px;
-    }
-
-    .qa-box {
-      margin-top: 20px;
-      background: #FFF8F0;
-      border: 2px solid #E07A5F;
-      border-radius: 14px;
-      padding: 18px 24px;
-    }
-    .dark-theme .qa-box { background: #233f36; border-color: #E07A5F; color: #FAF8F5; }
-    .qa-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-    .qa-question { font-size: 20px; font-weight: 700; color: #1F2421; }
-    .dark-theme .qa-question { color: #FAF8F5; }
-    .reveal-btn {
-      background: #E07A5F;
-      color: #fff;
-      border: none;
-      padding: 10px 22px;
-      border-radius: 8px;
-      font-size: 17px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .reveal-btn:hover { background: #c96449; }
-    .qa-answer {
-      display: none;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed #E07A5F;
-      font-size: 19px;
-      font-weight: 700;
-      color: #2D6A4F;
-      line-height: 1.5;
-    }
-    .dark-theme .qa-answer { color: #95d5b2; }
-    .qa-answer.shown { display: block; }
-
-    .slide-copyright-bar {
-      margin-top: 14px;
-      padding-top: 8px;
-      border-top: 1px solid #E5E0D8;
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      color: #64748b;
-    }
-    .dark-theme .slide-copyright-bar {
-      border-top-color: #2D6A4F;
-      color: #95d5b2;
-    }
-
-    .script-panel {
-      width: 100%;
-      max-width: 1280px;
-      background: #FFFFFF;
-      border-radius: 12px;
-      margin-top: 16px;
-      padding: 20px 28px;
-      border-left: 8px solid #2D6A4F;
-    }
-    .script-label {
-      font-size: 16px;
-      font-weight: 900;
-      color: #2D6A4F;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-    }
-    .script-text {
-      font-size: 18px;
+      margin: 0;
+      font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      font-size: var(--base-size);
       line-height: 1.65;
-      color: #2b302d;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 24px 20px;
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(27, 67, 50, 0.15);
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.45em;
+    }
+
+    header p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.92em;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      border: 1px solid #d9e2ec;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 0.95em;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-secondary {
+      background: #e6efe9;
+      color: var(--primary-dark);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      width: 100%;
+      margin-top: 14px;
+      padding: 14px 20px;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    .name-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+
+    .name-row input {
+      flex: 1;
+      min-width: 200px;
+      padding: 11px 14px;
+      font-size: 0.95em;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-light);
+      color: #92400e;
+      font-weight: 700;
+      font-size: 0.85em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .question-title {
+      font-size: 1.18em;
+      font-weight: 700;
+      margin: 6px 0 16px;
+    }
+
+    .options {
+      display: grid;
+      gap: 12px;
+    }
+
+    .option-btn {
+      text-align: left;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 1em;
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #eef7f2;
+    }
+
+    .option-btn.correct {
+      background: var(--ok-bg);
+      border-color: #16a34a;
+      color: var(--ok-text);
+    }
+
+    .option-btn.wrong {
+      background: var(--err-bg);
+      border-color: #dc2626;
+      color: var(--err-text);
+    }
+
+    .feedback {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #f1f5f9;
+      display: none;
+    }
+
+    .feedback.show { display: block; }
+
+    .certificate {
+      border: 3px dashed var(--primary);
+      background: #f6fbf8;
+      padding: 20px;
+      border-radius: 14px;
+      margin-top: 12px;
+    }
+
+    .share-box {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.82em;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
+  <div class="container">
+    <header>
+      <h1>🌿 食農生活闖關互動問答（單元 1–3）</h1>
+      <p>吃在地・食當季・三章一Q安心選・冰箱保鮮術｜挑戰關卡、記錄時間、分享成績</p>
+    </header>
 
-  <div class="toolbar">
-    <div class="toolbar-title">
-      <span>🌱 樂齡食農教育：從餐桌愛上土地（無心農場／劉惠敏）</span>
+    <div class="toolbar">
+      <div class="stats">
+        <span>關卡：<span id="qProgress">1 / 9</span></span>
+        <span>得分：<span id="scoreText">0</span></span>
+        <span>時間：<span id="timerText">00:00</span></span>
+      </div>
+      <button class="btn btn-secondary" type="button" onclick="toggleFontSize()">🔍 放大字體</button>
     </div>
-    <div class="toolbar-controls">
-      <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">◀ 上一頁</button>
-      <span class="page-indicator" id="pageIndicator">1 / 19</span>
-      <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">下一頁 ▶</button>
-    </div>
-  </div>
 
-  <div class="stage-wrapper" id="stageWrapper"></div>
+    <div class="card" id="quizCard">
+      <div class="name-row">
+        <label for="playerName"><strong>學員姓名：</strong></label>
+        <input id="playerName" type="text" placeholder="請輸入姓名或暱稱（方便在群組辨識）" />
+      </div>
 
-  <div class="script-panel">
-    <div class="script-label">
-      <span>🎙️ 講師口語講稿與帶動提示</span>
-      <span id="timeTag" style="color:#E07A5F;">建議時間：00–05 分</span>
+      <div id="stageArea">
+        <span class="badge" id="qTag">單元 1</span>
+        <div class="question-title" id="qText">載入中...</div>
+        <div class="options" id="optionsBox"></div>
+        <div class="feedback" id="feedbackBox"></div>
+        <button class="btn btn-primary" id="nextBtn" type="button" style="display:none;" onclick="nextQuestion()">下一題 →</button>
+      </div>
+
+      <div id="resultArea" style="display:none;"></div>
     </div>
-    <div class="script-text" id="scriptContent"></div>
+
+    <footer>
+      © 無心農場／劉惠敏 版權所有｜僅供食農教育推廣與課程學員使用，未經授權請勿翻印或商業使用
+    </footer>
   </div>
 
   <script>
-    const slidesData = [
+    // ==========================================
+    // 單元 1–3 互動題庫（每單元 3 題，共 9 題）
+    // ==========================================
+    const QUESTIONS = [
+      // 【單元 1：節氣當令、食物里程與三章一Q】
       {
-        theme: "dark-theme",
-        tag: "第 1 頁｜課程開場",
-        time: "00–05 分（開場破冰）",
-        title: "從餐桌愛上土地：樂齡食農生活學",
-        points: [
-          "歡迎 36 位生活美食家來到教室！（企劃講師：無心農場／劉惠敏）",
-          "今天不講艱深理論，一起聊買菜、認標章、煮飯與健康。",
-          "全場分成 6 組，動手摸、動腦猜、玩賓果與手機闖關！"
+        tag: "單元 1（1/3）｜食物里程與在地食材",
+        question: "同樣重量的食材，哪一種的「食物里程」較短、較符合吃在地食當季？",
+        options: [
+          "台灣在地當令採收的芭樂",
+          "跨海空運進口的反季水果",
+          "冷凍保存一年的進口蔬果"
         ],
-        visualTitle: "產地到餐桌的溫暖連結",
-        svg: `<svg class="visual-svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#2D6A4F"/><path d="M60 88 V45" stroke="#FAF8F5" stroke-width="6" stroke-linecap="round"/><path d="M60 62 C38 62 32 42 52 38 C58 37 60 48 60 62 Z" fill="#95D5B2"/><path d="M60 52 C82 52 88 32 68 28 C62 27 60 38 60 52 Z" fill="#E07A5F"/><ellipse cx="60" cy="92" rx="28" ry="6" fill="#D4A373"/></svg>`,
-        question: "【暖身小提問】請問大家今天早上出門前，早餐吃了什麼在地好食物呢？",
-        answer: "【講師引導】鼓勵 2–3 位大哥大姊舉手分享（如：地瓜稀飯、豆漿配饅頭、煎蛋），肯定大家的飲食智慧！",
-        script: "各位大哥、大姊大家早安！我是無心農場的劉惠敏老師。在座各位每天上市場挑菜、進廚房掌廚，其實都是最厲害的『食農專家』！今天這兩個小時，我們要一起從家裡的菜籃和冰箱出發，認識三章一Q安心標章，還要玩好玩的賓果與手機闖關拿獎狀喔！"
+        answerIndex: 0,
+        explain: "在地當令食材運輸距離短、碳足跡較低，新鮮度與營養保留也更好。"
       },
       {
-        tag: "第 2 頁｜課程地圖與目標",
-        time: "05–08 分（課程導覽）",
-        title: "今天 120 分鐘的四大精彩單元",
-        points: [
-          "單元一（00–25分）：菜籃裡的秘密——摸摸猜破冰",
-          "單元二（25–55分）：吃當季・認標章——食物里程與三章一Q",
-          "單元三（55–95分）：冰箱尋寶大作戰——保鮮收納與惜食",
-          "單元四（95–120分）：我的健康一餐——賓果連線與手機闖關"
+        tag: "單元 1（2/3）｜三章一Q 安心標章",
+        question: "採買農產品時，想用手機掃描查詢生產者與產地資訊，應該找包裝上的哪一項？",
+        options: [
+          "隨意手寫的價格標籤",
+          "台灣農產品生產追溯（QR Code）或產銷履歷（TAP）",
+          "沒有任何標示的散裝塑膠袋"
         ],
-        visualTitle: "四大單元・動靜交替",
-        svg: `<svg class="visual-svg" viewBox="0 0 120 120"><rect x="14" y="14" width="40" height="40" rx="8" fill="#2D6A4F"/><text x="34" y="41" fill="#fff" font-size="20" font-weight="bold" text-anchor="middle">1</text><rect x="66" y="14" width="40" height="40" rx="8" fill="#E07A5F"/><text x="86" y="41" fill="#fff" font-size="20" font-weight="bold" text-anchor="middle">2</text><rect x="14" y="66" width="40" height="40" rx="8" fill="#D4A373"/><text x="34" y="93" fill="#1F2421" font-size="20" font-weight="bold" text-anchor="middle">3</text><rect x="66" y="66" width="40" height="40" rx="8" fill="#40916C"/><text x="86" y="93" fill="#fff" font-size="20" font-weight="bold" text-anchor="middle">4</text></svg>`,
-        question: "【分組任務】請各組在 30 秒內選出一位『組長』和一位『手機小幫手』！",
-        answer: "【任務完成】請每桌組長揮揮手，等一下各組答題積分最高的有神秘小禮物喔！",
-        script: "我們今天一共有 36 位學員，剛好分成 6 桌。為了讓大家等一下玩遊戲更順利，請每桌先推派一位聲音最宏亮的『組長』負責搶答，再找一位最會滑手機的『數位小幫手』照顧同組夥伴。選好了請舉手！"
+        answerIndex: 1,
+        explain: "「三章一Q」包含有機農產品標章、產銷履歷（TAP）、CAS 優良農產品與台灣農產品生產追溯 QR Code。"
       },
       {
-        tag: "第 3 頁｜單元一：菜籃裡的秘密",
-        time: "08–15 分（遊戲規則說明）",
-        title: "破冰遊戲：神秘菜籃摸摸樂",
-        points: [
-          "每組桌上都有一個不透明「神秘蔬果袋」。",
-          "規則：眼睛看前面，雙手伸進袋子摸形狀、表皮與重量。",
-          "組員輪流摸完後，小聲討論袋子裡裝了哪 3 樣在地食材！"
+        tag: "單元 1（3/3）｜四季當令蔬果",
+        question: "天氣轉涼、進入秋冬季節時，下列哪一種食材最符合當令盛產與日常煮湯？",
+        options: [
+          "白蘿蔔",
+          "芒果",
+          "荔枝"
         ],
-        visualTitle: "眼不見為憑・手感大考驗",
-        svg: `<svg class="visual-svg" viewBox="0 0 120 120"><path d="M25 45 L95 45 L88 102 L32 102 Z" fill="#D4A373" stroke="#1F2421" stroke-width="3"/><path d="M42 45 C42 22 78 22 78 45" fill="none" stroke="#2D6A4F" stroke-width="5"/><text x="60" y="82" font-size="34" font-weight="900" fill="#1F2421" text-anchor="middle">?</text></svg>`,
-        question: "【猜猜看】摸到表皮有細毛、長條形、拿起來沉甸甸的，可能是什麼菜？",
-        answer: "【提示揭曉】可能是山藥、芋頭或牛蒡！快伸手摸摸看你們桌上的袋子裡有沒有！",
-        script: "現在請組長把桌上的神秘袋拿到中間，大家輪流把手伸進去摸一摸，千萬不能偷看喔！摸摸看它的皮是光滑的還是粗粗的？是圓的還是長的？給大家 3 分鐘討論，等一下每組派代表猜答案！"
+        answerIndex: 0,
+        explain: "白蘿蔔是秋冬盛產的根莖蔬菜，水分充足、口感清甜，適合煮湯或燉煮。"
+      },
+
+      // 【單元 2：原型食物與安心挑選】
+      {
+        tag: "單元 2（1/3）｜原型食物辨識",
+        question: "下列哪一組食材最接近看得出原本樣貌的「原型食物」？",
+        options: [
+          "炸雞塊、貢丸、含糖手搖飲",
+          "地瓜、帶殼玉米筍、傳統板豆腐",
+          "香腸、培根、調味洋芋片"
+        ],
+        answerIndex: 1,
+        explain: "原型食物加工程度低、保留食材原本樣貌，日常三餐多選原型食物能減少多餘油、鹽與糖。"
       },
       {
-        tag: "第 4 頁｜單元一：猜謎揭曉與挑菜智慧",
-        time: "15–25 分（成果分享）",
-        title: "揭曉神秘袋！長輩的市場挑菜絕招",
-        points: [
-          "請各組高舉猜出的蔬果，說出猜對的關鍵特徵。",
-          "挑菜口訣：看色澤自然、聞清香無異味、掂重量飽滿。",
-          "每一樣食材背後，都有農友順應節氣辛勤耕作的汗水。"
+        tag: "單元 2（2/3）｜豆製品聰明選",
+        question: "想在日常飲食中補充植物性蛋白質與鈣質，下列哪一種選擇較佳？",
+        options: [
+          "傳統鹽滷板豆腐",
+          "高油脂油炸百頁豆腐",
+          "含糖調味豆乳飲料"
         ],
-        visualTitle: "新鮮在地・一摸就知道",
-        svg: `<svg class="visual-svg" viewBox="0 0 120 120"><circle cx="42" cy="70" r="24" fill="#E07A5F"/><path d="M42 46 C42 36 52 34 54 42" stroke="#2D6A4F" stroke-width="4" fill="none"/><ellipse cx="78" cy="65" rx="18" ry="28" fill="#40916C"/><path d="M78 37 L78 26" stroke="#1C352D" stroke-width="4"/></svg>`,
-        question: "【生活經驗問答】在市場買白蘿蔔（菜頭）時，要挑「拿起來輕的」還是「沉甸甸的」？",
-        answer: "【正確答案】要挑「拿起來沉甸甸、表皮光滑潔白」的！表示水份飽滿、中心沒有空心（膨心）喔！",
-        script: "哇，大家手感都超準！果然每天去菜市場練就了一身好功夫。剛剛有組別摸到白蘿蔔，那考考大家，買白蘿蔔要挑輕的還是重的？沒錯，越沉表示水份越多越甜！"
+        answerIndex: 0,
+        explain: "傳統鹽滷板豆腐由黃豆製成，油脂含量遠低於百頁豆腐，是日常補充蛋白質與鈣質的好選擇。"
       },
       {
-        tag: "第 5 頁｜單元二：吃當季・食在地",
-        time: "25–32 分（觀念建立）",
-        title: "什麼是「食物里程」與「地產地消」？",
-        points: [
-          "食物里程：食物從產地運送到你家餐桌所經過的距離。",
-          "進口水果坐飛機、搭貨輪，耗費能源又需要保鮮處理。",
-          "台灣本地鮮採蔬果，早上採收下午就上桌，營養最完整！"
+        tag: "單元 2（3/3）｜洗菜與食材處理",
+        question: "清洗葉菜類或花椰菜時，下列哪一種做法比較能減少營養流失與表面附著物？",
+        options: [
+          "先整顆或整株用流動清水沖洗乾淨再切",
+          "先切碎成小塊後再浸泡熱水",
+          "只用少量靜止水浸泡一下就下鍋"
         ],
-        visualTitle: "縮短食物里程＝愛護地球",
-        svg: `<svg class="visual-svg" viewBox="0 0 120 120"><circle cx="30" cy="65" r="18" fill="#2D6A4F"/><text x="30" y="70" fill="#fff" font-size="13" text-anchor="middle">產地</text><circle cx="90" cy="65" r="18" fill="#E07A5F"/><text x="90" y="70" fill="#fff" font-size="13" text-anchor="middle">餐桌</text><path d="M50 65 L70 65" stroke="#1F2421" stroke-width="4" stroke-dasharray="4 3"/><polygon points="68,60 76,65 68,70" fill="#1F2421"/></svg>`,
-        question: "【比一比】「美國進口的蘋果」和「苗栗/台中梨山在地採收的蘋果」，哪一個食物里程比較短？",
-        answer: "【正確答案】台灣在地採收的里程最短！不僅碳排放少，更能支持台灣農民的生計。",
-        script: "我們常聽到的『食農教育』，最重要的一個觀念就是『吃在地、食當季』。食物從農田送到餐桌的距離叫做『食物里程』，距離越短，蔬菜越新鮮，也能幫地球減少很多排碳量。"
+        answerIndex: 0,
+        explain: "先清洗再切可減少切口吸收表面殘留物與水溶性營養流失，使用流動清水沖洗效果較好。"
+      },
+
+      // 【單元 3：冰箱尋寶與保鮮術】
+      {
+        tag: "單元 3（1/3）｜熟食冷藏時機",
+        question: "剛煮好、降溫至微溫不燙手的滷肉或熟食要放進冰箱冷藏，下列做法何者較妥當？",
+        options: [
+          "加蓋密封後盡快放入冷藏，並做到生熟分層",
+          "放室溫一整天等完全冷透再說",
+          "直接用大碗不加蓋放進冷凍庫最上層"
+        ],
+        answerIndex: 0,
+        explain: "熟食降溫至不燙手即可加蓋密封放入冷藏，避免在室溫危險溫度帶久放導致細菌滋生。"
       },
       {
-        tag: "第 6 頁｜單元二：四季當令蔬果圖鑑",
-        time: "32–39 分（知識輸入）",
-        title: "跟著節氣吃：台灣四季代表好食材",
-        points: [
-          "春季（生發）：桂竹筍、高麗菜、青梅、枇杷",
-          "夏季（消暑）：綠竹筍、絲瓜、苦瓜、芒果、鳳梨",
-          "秋季（潤燥）：芋頭、地瓜、蓮藕、文旦、柿子",
-          "冬季（溫補）：白蘿蔔、大白菜、茼蒿、橘子"
+        tag: "單元 3（2/3）｜生熟食分層保鮮",
+        question: "為什麼生肉或生海鮮在冰箱中不宜放在熟食或即食水果的「正上方」？",
+        options: [
+          "避免生食汁液或血水往下滴落，造成交叉污染",
+          "因為上方冷氣太強會把生肉吹乾",
+          "因為下方食物會吸走生肉的甜味"
         ],
-        visualTitle: "順應天時・少農藥最健康",
-        svg: `<svg class="visual-svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" fill="none" stroke="#2D6A4F" stroke-width="6"/><line x1="60" y1="14" x2="60" y2="106" stroke="#E5E0D8" stroke-width="3"/><line x1="14" y1="60" x2="106" y2="60" stroke="#E5E0D8" stroke-width="3"/><text x="38" y="45" fill="#40916C" font-weight="bold" font-size="18">春</text><text x="82" y="45" fill="#E07A5F" font-weight="bold" font-size="18">夏</text><text x="38" y="85" fill="#B5651D" font-weight="bold" font-size="18">秋</text><text x="82" y="85" fill="#1C352D" font-weight="bold" font-size="18">冬</text></svg>`,
-        question: "【俗諺搶答】台灣有句俗話說：「冬吃蘿蔔，夏吃＿＿？」請問空格要填什麼？",
-        answer: "【正確答案】「冬吃蘿蔔夏吃薑」！夏天吃薑有助排汗開胃，冬天吃白蘿蔔則能順氣潤燥，這就是老祖宗的食農智慧！",
-        script: "老祖宗常說『不時不食』，不是當季的食物不要吃。因為在對的季節種出來的菜，病蟲害少、長得最好，農藥用得最少，價格也最便宜。"
+        answerIndex: 0,
+        explain: "生熟分層可防止生食汁液滴落污染熟食或水果，是居家冰箱保存的重要食安習慣。"
       },
       {
-        tag: "第 7 頁｜單元二：採買安心密碼（三章一Q）",
-        time: "39–47 分（食安標章教學）",
-        title: "買菜認明「三章一Q」：把關全家食安",
-        points: [
-          "章①【有機農產品標章】：不用化學農藥與化肥，守護土地生態。",
-          "章②【產銷履歷農產品（TAP）】：從種植到採收全程紀錄、第三方驗證。",
-          "章③【CAS 台灣優良農產品】：國產原料、衛生安全有保障（如肉品、蛋）。",
-          "一Q【台灣農產品生產追溯 QR Code】：手機一掃，馬上認識種菜的農友！"
+        tag: "單元 3（3/3）｜地瓜與洋蔥保存",
+        question: "整條未切開的地瓜與乾燥完整的洋蔥，一般居家保存較建議放在哪裡？",
+        options: [
+          "陰涼通風、乾燥的室溫處",
+          "潮濕悶熱的流理台水槽下方",
+          "直接塞在塑膠袋內綁緊並泡水"
         ],
-        visualTitle: "三章一Q・台灣在地安心保證",
-        svg: `<svg class="visual-svg" viewBox="0 0 120 120"><rect x="14" y="14" width="42" height="42" rx="8" fill="#2D6A4F"/><text x="35" y="40" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">有機</text><rect x="64" y="14" width="42" height="42" rx="8" fill="#40916C"/><text x="85" y="40" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">TAP</text><rect x="14" y="64" width="42" height="42" rx="8" fill="#E07A5F"/><text x="35" y="90" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">CAS</text><rect x="64" y="64" width="42" height="42" rx="8" fill="#1C352D"/><text x="85" y="90" fill="#FAF8F5" font-size="16" font-weight="bold" text-anchor="middle">QR</text></svg>`,
-        question: "【標章猜猜看】在超市買生鮮豬肉或洗選蛋時，最常看到哪一個國產優良標章？",
-        answer: "【答案揭曉】「CAS 台灣優良農產品標章」！代表使用國產農水畜產品原料，且工廠衛生安全經過嚴格把關！",
-        script: "大家去超市或農會買菜，包裝上常看到四種圖案，合稱『三章一Q』！分別是有機標章、產銷履歷TAP、CAS優良農產品，還有一個台灣農產品生產追溯 QR Code。只要認明這四個，就代表是政府把關的台灣在地好農產！"
-      },
-      {
-        tag: "第 8 頁｜單元二：三章一Q 實戰應用",
-        time: "47–55 分（互動辨識競賽）",
-        title: "三章一Q 超級比一比：一眼看懂農產身分證",
-        points: [
-          "想知道這把青菜是哪位農夫種的？找「生產追溯 QR Code（一Q）」。",
-          "想買完全無化肥、無化學農藥的蔬果？找綠色「有機農產品標章」。",
-          "想知道施肥、用藥與採收日期是否公開透明？找「產銷履歷（TAP）」。",
-          "學校營養午餐與社區共餐據點，也全面優先採用三章一Q食材！"
-        ],
-        visualTitle: "掃描 QR Code・農友就在你身邊",
-        svg: `<svg class="visual-svg" viewBox="0 0 120 120"><rect x="24" y="20" width="72" height="80" rx="10" fill="#FFFFFF" stroke="#2D6A4F" stroke-width="4"/><rect x="38" y="34" width="18" height="18" fill="#1C352D"/><rect x="64" y="34" width="18" height="18" fill="#1C352D"/><rect x="38" y="60" width="18" height="18" fill="#1C352D"/><rect x="64" y="60" width="8" height="8" fill="#E07A5F"/><rect x="74" y="70" width="8" height="8" fill="#2D6A4F"/></svg>`,
-        question: "【搶答題】「產銷履歷（TAP）」和「生產追溯 QR Code（一Q）」最大的差別是什麼？",
-        answer: "【正確答案】「產銷履歷（TAP）」有經過第三方驗證機構嚴格查驗；而「生產追溯 QR Code」是農民自主登錄生產資訊，兩者都能讓我們安心溯源！",
-        script: "考考大家：同樣可以查到是誰種的，『產銷履歷』跟『生產追溯 QR Code』哪一個有經過第三方驗證機構抽驗？沒錯，就是『產銷履歷 TAP』！下次買菜時不妨拿起手機掃掃看包裝上的 QR Code 喔！"
-      },
-      {
-        tag: "第 9 頁｜單元二：認識原型食物",
-        time: "55–60 分（健康飲食銜接）",
-        title: "選對食材：原型食物 vs. 加工食品",
-        points: [
-          "原型食物：看得出原本長什麼樣子（如：地瓜、水煮蛋、清蒸魚）。",
-          "加工食品：經過多道調味、添加物與塑形（如：洋芋片、魚丸、火腿）。",
-          "樂齡保養秘訣：餐桌上 80% 選原型食物，減少身體負擔！"
-        ],
-        visualTitle: "看得見原貌，營養不流失",
-        svg: `<svg class="visual-svg" viewBox="0 0 120 120"><ellipse cx="60" cy="62" rx="38" ry="22" fill="#E07A5F"/><circle cx="48" cy="58" r="2" fill="#FAF8F5"/><circle cx="72" cy="66" r="2" fill="#FAF8F5"/><circle cx="60" cy="54" r="2" fill="#FAF8F5"/></svg>`,
-        question: "【健康二選一】「烤地瓜」和「地瓜球/薯片」，哪一種保留了完整的膳食纖維與維生素？",
-        answer: "【正確答案】烤地瓜（或蒸地瓜）！地瓜屬於優質全穀雜糧，連皮一起吃膳食纖維更豐富喔！",
-        script: "選完三章一Q當季食材後，我們還要學會挑『原型食物』。很簡單，只要看得出它原本在田裡或海裡長什麼樣子，就是原型食物。現在我們先休息 5 分鐘喝口水，等一下進入『冰箱尋寶大作戰』！"
-      },
-      {
-        tag: "第 10 頁｜單元三：冰箱尋寶大作戰",
-        time: "65–72 分（生活痛點破題）",
-        title: "打開你家冰箱：常見的保鮮三大誤區",
-        points: [
-          "誤區一：買回來整袋塑膠袋直接塞進冰箱（水氣悶住容易爛）。",
-          "誤區二：冰箱塞到 100% 滿（冷風吹不動，食物容易壞）。",
-          "誤區三：地瓜、香蕉、洋蔥通通冰進去（低溫凍傷反而變黑變硬）。"
-        ],
-        visualTitle: "冰箱不是保險箱，放對才保鮮",
-        svg: `<svg class="visual-svg" viewBox="0 0 120 120"><rect x="32" y="16" width="56" height="88" rx="8" fill="#FAF8F5" stroke="#2D6A4F" stroke-width="4"/><line x1="32" y1="48" x2="88" y2="48" stroke="#2D6A4F" stroke-width="4"/><line x1="42" y1="30" x2="42" y2="38" stroke="#E07A5F" stroke-width="4" stroke-linecap="round"/><line x1="42" y1="60" x2="42" y2="75" stroke="#E07A5F" stroke-width="4" stroke-linecap="round"/></svg>`,
-        question: "【舉手調查】請問大家家裡的冰箱，冷藏室通常裝到幾分滿呢？",
-        answer: "【保鮮黃金原則】冰箱只能裝「七分滿」！留 30% 空間讓冷空氣循環，既省電又能真正保鮮。",
-        script: "歡迎回來！我想偷偷問大家，家裡冰箱打開是不是常常塞得滿滿滿，有時候還會翻出去年過年的東西？其實冰箱不是保險箱，如果塞太滿或放錯位置，食材反而壞得更快！"
-      },
-      {
-        tag: "第 11 頁｜單元三：冰箱管理三口訣",
-        time: "72–80 分（實用技巧教學）",
-        title: "家庭冰箱管理三口訣：省錢又惜食",
-        points: [
-          "口訣一【先進先出】：舊食材放前面、新買的放後面，避免放到過期。",
-          "口訣二【分裝標日期】：肉類按「一餐份量」分裝再冷凍，不反覆解凍。",
-          "口訣三【葉菜站著冰】：用微濕廚房紙巾包裹菜梗，直立放保鮮盒。"
-        ],
-        visualTitle: "順應植物生長方向・保鮮多一倍",
-        svg: `<svg class="visual-svg" viewBox="0 0 120 120"><rect x="35" y="45" width="50" height="55" rx="6" fill="#E5E0D8" stroke="#2D6A4F" stroke-width="3"/><path d="M50 75 C45 50 45 25 55 20 C60 35 60 55 58 75" fill="#40916C"/><path d="M70 75 C75 50 75 25 65 20 C60 35 60 55 62 75" fill="#2D6A4F"/></svg>`,
-        question: "【生活小妙招】為什麼青菜「直立放」在冰箱，會比「平躺放」更不容易黃掉？",
-        answer: "【科學原理】因為蔬菜在田裡是直立生長的！平躺會讓蔬菜消耗養分試圖往上長，直立擺放能減少能量消耗、保持脆綠！",
-        script: "教大家三個超好用的冰箱口訣：第一是『先進先出』，舊的放前面先吃；第二是肉類買回來先分成一餐的份量再冷凍；第三，葉菜類用紙巾包好『站著冰』，可以多保鮮好幾天喔！"
-      },
-      {
-        tag: "第 12 頁｜單元三：互動遊戲（惜食與保鮮）",
-        time: "80–95 分（小組桌遊競賽）",
-        title: "遊戲二：食材保存分類卡 ＆ 惜食總鋪師",
-        points: [
-          "任務 A：利用桌上的《食材保存遊戲卡》，3 分鐘內分出「室溫 / 冷藏 / 冷凍」。",
-          "任務 B：討論「白蘿蔔皮、花椰菜梗、隔夜飯」能變出哪道家常惜食菜？",
-          "最快完成且全對的組別，獲得『惜食金廚獎』加分！"
-        ],
-        visualTitle: "分對位置不浪費・邊角料變佳餚",
-        svg: `<svg class="visual-svg" viewBox="0 0 120 120"><path d="M25 65 C25 90 95 90 95 65 Z" fill="#E07A5F"/><path d="M45 50 Q50 38 45 28 M60 48 Q65 35 60 24 M75 50 Q80 38 75 28" stroke="#2D6A4F" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
-        question: "【關鍵考題】「整顆未切開的洋蔥」和「已經切開用一半的洋蔥」，保存位置一樣嗎？",
-        answer: "【答案揭曉】不一樣！整顆未切開的洋蔥放「室溫陰涼通風處」；但已經切開的半顆洋蔥要包保鮮膜放「冰箱冷藏室」並儘快吃完！",
-        script: "現在請各組把桌上的 8 張《食材保存遊戲卡》拿出來，全組一起分類成室溫、冷藏、冷凍三堆！另外順便想一想，白蘿蔔皮和花椰菜梗怎麼煮才好吃？給大家 5 分鐘時間！"
-      },
-      {
-        tag: "第 13 頁｜單元四：我的健康一餐",
-        time: "95–102 分（樂齡營養口訣）",
-        title: "銀髮均衡飲食：我的健康餐盤口訣",
-        points: [
-          "每天早晚一杯奶（補充鈣質，預防骨質疏鬆）。",
-          "每餐水果拳頭大、菜比水果多一點（高纖順暢）。",
-          "飯跟蔬菜一樣多（優先選糙米、地瓜等全穀雜糧）。",
-          "豆魚蛋肉一掌心（攝取足夠優質蛋白質，預防肌少症）。"
-        ],
-        visualTitle: "口訣記牢牢・健康沒煩惱",
-        svg: `<svg class="visual-svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" fill="#FFFFFF" stroke="#2D6A4F" stroke-width="5"/><line x1="60" y1="14" x2="60" y2="106" stroke="#E5E0D8" stroke-width="3"/><line x1="14" y1="60" x2="106" y2="60" stroke="#E5E0D8" stroke-width="3"/><circle cx="42" cy="42" r="10" fill="#D4A373"/><circle cx="78" cy="42" r="10" fill="#E07A5F"/><circle cx="42" cy="78" r="12" fill="#40916C"/><circle cx="78" cy="78" r="8" fill="#95D5B2"/></svg>`,
-        question: "【重要觀念】為了預防年長者「肌少症」，每餐的豆魚蛋肉類應該吃多少才夠？",
-        answer: "【正確答案】每餐要吃到自己「一個掌心」的大小與厚度！優先選擇豆腐、魚肉、雞蛋等好消化的原型蛋白質。",
-        script: "我們吃在地、認明三章一Q，最終目的就是讓身體更健康！跟我一起念一遍『我的餐盤』口訣：每天早晚一杯奶、每餐水果拳頭大、菜比水果多一點、飯跟蔬菜一樣多、豆魚蛋肉一掌心！"
-      },
-      {
-        tag: "第 14 頁｜單元四：大字版食農賓果連線賽",
-        time: "102–108 分（全班紙本互動遊戲）",
-        title: "壓軸遊戲一：36 人食農賓果連線王",
-        points: [
-          "每人手上都有一張專屬的《4×4 大字版食農賓果卡》（36 張排列皆不同）。",
-          "聽劉老師唸出食材、三章一Q 或保鮮謎語，猜出答案就在格子打 ✓。",
-          "直、橫、斜線最快連成 3 條線者，大聲喊出「食農賓果！」拿大獎！"
-        ],
-        visualTitle: "一人一張・眼明手快連三線",
-        svg: `<svg class="visual-svg" viewBox="0 0 120 120"><rect x="20" y="20" width="80" height="80" rx="8" fill="#FFFFFF" stroke="#2D6A4F" stroke-width="4"/><line x1="46" y1="20" x2="46" y2="100" stroke="#2D6A4F" stroke-width="2"/><line x1="73" y1="20" x2="73" y2="100" stroke="#2D6A4F" stroke-width="2"/><line x1="20" y1="46" x2="100" y2="46" stroke="#2D6A4F" stroke-width="2"/><line x1="20" y1="73" x2="100" y2="73" stroke="#2D6A4F" stroke-width="2"/><line x1="24" y1="24" x2="96" y2="96" stroke="#E07A5F" stroke-width="5" stroke-linecap="round"/></svg>`,
-        question: "【賓果暖身謎語】「不用化學農藥與化肥，且具有政府認證標章的農產品」是賓果卡上的哪一格？",
-        answer: "【賓果提示】「有機標章（三章一Q）」！快看看你的賓果卡上有沒有這一格，有的話先圈起來喔！",
-        script: "現在請大家拿出一人一張的《食農賓果單》，這 36 張每一張排列都不一樣喔！聽老師唸謎語，猜對就打勾，連成 3 條線的大喊『食農賓果』！"
-      },
-      {
-        tag: "第 15 頁｜單元四：手機互動闖關時間",
-        time: "108–114 分（數位互動驗收）",
-        title: "壓軸遊戲二：手機掃碼玩《樂齡食農互動玩》",
-        points: [
-          "請拿出手機掃描 QR Code，輸入您的「大名或綽號」。",
-          "挑戰三大關卡：節氣配對王 -> 冰箱尋寶 -> 我的健康一餐盤！",
-          "出現「完賽紀念證書」後，手機截圖傳到課程 LINE 群組報到！"
-        ],
-        visualTitle: "掃描 QR Code 立即闖關",
-        svg: `<svg class="visual-svg" viewBox="0 0 120 120"><rect x="20" y="20" width="80" height="80" rx="8" fill="#FFFFFF" stroke="#1F2421" stroke-width="4"/><rect x="30" y="30" width="22" height="22" fill="#1C352D"/><rect x="68" y="30" width="22" height="22" fill="#1C352D"/><rect x="30" y="68" width="22" height="22" fill="#1C352D"/><rect x="68" y="68" width="10" height="10" fill="#E07A5F"/><rect x="80" y="80" width="10" height="10" fill="#2D6A4F"/></svg>`,
-        question: "【數位互助時間】同組夥伴都順利連上線了嗎？字太小可點右上角「字體放大」按鈕！",
-        answer: "【講師提示】請各組『數位小幫手』協助鄰座夥伴輸入名字與截圖，傳到 LINE 群組就能兌換今日完賽小禮！",
-        script: "賓果玩得超刺激！接著請大家拿出手機掃描 QR Code，我們來挑戰手機闖關拿電子獎狀！完成後會顯示闖關時間，記得截圖傳到我們的 LINE 群組喔！"
-      },
-      {
-        tag: "第 16 頁｜課後居家實踐任務",
-        time: "114–116 分（生活行動延伸）",
-        title: "把食農帶回家：本週三項生活小任務",
-        points: [
-          "任務 1【市場尋寶】：買菜時尋找「三章一Q」標章並掃一次 QR Code。",
-          "任務 2【冰箱健檢】：回家整理冷藏室，清出空間維持「七分滿」。",
-          "任務 3【餐桌打卡】：填寫《我的健康一餐盤學習單》並拍照傳群組。"
-        ],
-        visualTitle: "每天一餐・實踐愛土地",
-        svg: `<svg class="visual-svg" viewBox="0 0 120 120"><rect x="28" y="20" width="64" height="80" rx="8" fill="#FAF8F5" stroke="#2D6A4F" stroke-width="4"/><path d="M42 45 L48 51 L60 39" stroke="#E07A5F" stroke-width="4" fill="none"/><line x1="66" y1="45" x2="80" y2="45" stroke="#1F2421" stroke-width="3"/><path d="M42 65 L48 71 L60 59" stroke="#E07A5F" stroke-width="4" fill="none"/><line x1="66" y1="65" x2="80" y2="65" stroke="#1F2421" stroke-width="3"/></svg>`,
-        question: "【行動承諾】這三項任務中，大家今天回家最想先完成哪一項呢？",
-        answer: "【講師鼓勵】只要完成其中一項並拍照分享到群組，下週上課就能獲得額外的『食農達人加分貼紙』！",
-        script: "上完課最重要的就是帶回生活裡使用，這週我們有三個簡單的小任務，大家回家挑選一項做做看，拍照傳到群組給同學們欣賞！"
-      },
-      {
-        tag: "第 17 頁｜系列課程預告（一）",
-        time: "116–118 分（延續學習興趣）",
-        title: "下週精彩預告：第 2～3 堂手作與桌遊",
-        points: [
-          "第 2 堂《冰箱尋寶與標章解密》：冰箱九宮格磁鐵賽 ＋ 放大鏡找碴。",
-          "第 3 堂《把菜園搬進陽台》：親手製作「罐子有機豆芽」，3 天收成！",
-          "第 3 堂加碼《香草聞香猜猜樂》：認識檸檬香茅、紫蘇並現場泡香草茶。"
-        ],
-        visualTitle: "動手種、動手做・成就感滿滿",
-        svg: `<svg class="visual-svg" viewBox="0 0 120 120"><rect x="38" y="34" width="44" height="66" rx="10" fill="#FAF8F5" stroke="#40916C" stroke-width="4"/><rect x="34" y="24" width="52" height="10" rx="4" fill="#E07A5F"/><path d="M52 80 Q50 60 60 52 M68 80 Q70 62 60 55" stroke="#2D6A4F" stroke-width="4" fill="none"/></svg>`,
-        question: "【期待度調查】下週上課請大家記得帶一副老花眼鏡（現場也會準備放大鏡），一起來當食安偵探好不好？",
-        answer: "【全班約定】好！下週第二堂課我們要帶大家實戰檢視各種食品包裝標示與三章一Q！",
-        script: "今天只是我們食農系列課程的第一步！下週第二堂課我們要玩大型冰箱磁鐵桌遊，第三堂還要帶大家用玻璃罐在廚房孵出脆甜的有機豆芽！"
-      },
-      {
-        tag: "第 18 頁｜系列課程預告（二）",
-        time: "118–119 分（畢業盛會預告）",
-        title: "食農系列精彩預告：第 4～6 堂惜食與共食",
-        points: [
-          "第 4 堂《惜食魔法師》：利用橘子皮與鳳梨皮製作「天然環保清潔酵素」。",
-          "第 5 堂《銀髮節氣養生》：低鈉鮮味盲測實驗 ＋ 在地雜糧養生料理。",
-          "第 6 堂《我的拿手食農菜》：一人一菜家庭記憶料理分享會與結業頒獎！"
-        ],
-        visualTitle: "用料理說故事・同樂共食派對",
-        svg: `<svg class="visual-svg" viewBox="0 0 120 120"><circle cx="60" cy="48" r="24" fill="#D4A373" stroke="#E07A5F" stroke-width="4"/><polygon points="48,68 42,102 60,92 78,102 72,68" fill="#2D6A4F"/><text x="60" y="55" fill="#1F2421" font-size="22" font-weight="bold" text-anchor="middle">★</text></svg>`,
-        question: "【提前構思】如果第 6 堂課要介紹一道最能代表您家味道的「記憶家常菜」，您會選哪一道？",
-        answer: "【講師鼓勵】不管是菜脯蛋、滷肉還是清炒時蔬，每一道家常菜都是最珍貴的飲食文化傳承！",
-        script: "第四堂我們要做不傷手的天然果皮酵素，到了第六堂畢業典禮，還要舉辦『家庭記憶菜共食派對』，讓大家端出自己的拿手好菜、說說家裡的故事！"
-      },
-      {
-        theme: "dark-theme",
-        tag: "第 19 頁｜結語與版權宣告",
-        time: "119–120 分（圓滿結尾）",
-        title: "吃在地、享健康、愛土地——下週見！",
-        points: [
-          "感謝 36 位學員今天熱情的參與與歡笑！",
-          "請把桌上的《我的健康餐盤學習單》帶回家貼在冰箱上。",
-          "教材企劃與著作權宣告：無心農場／劉惠敏 版權所有（限非營利教學使用）。"
-        ],
-        visualTitle: "無心農場／劉惠敏・食農教育推廣",
-        svg: `<svg class="visual-svg" viewBox="0 0 120 120"><path d="M60 95 C25 70 20 35 45 28 C55 25 60 36 60 36 C60 36 65 25 75 28 C100 35 95 70 60 95 Z" fill="#E07A5F"/><path d="M60 72 V48 M60 58 L48 48 M60 54 L72 44" stroke="#FAF8F5" stroke-width="4" stroke-linecap="round"/></svg>`,
-        question: "【全班大合照口號】老師喊「吃在地、享健康」，請大家一起大聲喊「愛土地——讚！」",
-        answer: "【圓滿下課】謝謝大家！路上小心，我們下週同一時間準時相見！",
-        script: "今天兩個小時過得真快，謝謝每位大哥大姊的熱情投入！請大家把學習單收好帶回家，我們現在一起拍張大合照，我喊『吃在地、享健康』，大家一起比讚喊『愛土地』喔！一、二、三！"
+        answerIndex: 0,
+        explain: "地瓜與乾燥洋蔥怕潮濕悶熱，放在陰涼通風處較不易發芽或腐壞（若已切開則需密封冷藏並盡快食用）。"
       }
     ];
 
-    let currentSlide = 0;
+    const POINTS_PER_QUESTION = Math.round(100 / QUESTIONS.length);
+    let currentIdx = 0;
+    let score = 0;
+    let correctCount = 0;
+    let answered = false;
+    let secondsElapsed = 0;
 
-    function renderSlides() {
-      const wrapper = document.getElementById('stageWrapper');
-      wrapper.innerHTML = slidesData.map((s, idx) => `
-        <div class="slide-view ${s.theme || ''} ${idx === 0 ? 'active' : ''}" id="slide-${idx}">
-          <span class="tag">${s.tag}</span>
-          <h2 class="slide-title">${s.title}</h2>
-          <div class="content-grid">
-            <ul class="points-list">
-              ${s.points.map(p => `<li>${p}</li>`).join('')}
-            </ul>
-            <div class="visual-box">
-              ${s.svg}
-              <div class="visual-caption">${s.visualTitle}</div>
-            </div>
-          </div>
-          <div class="qa-box">
-            <div class="qa-header">
-              <div class="qa-question">${s.question}</div>
-              <button class="reveal-btn" onclick="toggleAnswer(${idx})">💡 揭曉答案 / 提示</button>
-            </div>
-            <div class="qa-answer" id="ans-${idx}">${s.answer}</div>
-          </div>
-          <div class="slide-copyright-bar">
-            <span>© 無心農場／劉惠敏 版權所有（僅供非營利食農教育推廣使用）</span>
-            <span>第 ${idx + 1} 頁 / 共 ${slidesData.length} 頁</span>
-          </div>
+    const timerId = setInterval(() => {
+      secondsElapsed++;
+      document.getElementById("timerText").textContent = formatTime(secondsElapsed);
+    }, 1000);
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function toggleFontSize() {
+      document.body.classList.toggle("large-font");
+    }
+
+    function renderQuestion() {
+      answered = false;
+      const q = QUESTIONS[currentIdx];
+      document.getElementById("qProgress").textContent = `${currentIdx + 1} / ${QUESTIONS.length}`;
+      document.getElementById("qTag").textContent = q.tag;
+      document.getElementById("qText").textContent = q.question;
+
+      const fb = document.getElementById("feedbackBox");
+      fb.className = "feedback";
+      fb.innerHTML = "";
+      document.getElementById("nextBtn").style.display = "none";
+
+      const box = document.getElementById("optionsBox");
+      box.innerHTML = "";
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.type = "button";
+        btn.textContent = `${String.fromCharCode(65 + idx)}. ${opt}`;
+        btn.onclick = () => selectOption(idx, btn);
+        box.appendChild(btn);
+      });
+    }
+
+    function selectOption(idx, clickedBtn) {
+      if (answered) return;
+      answered = true;
+      const q = QUESTIONS[currentIdx];
+      const allBtns = document.querySelectorAll(".option-btn");
+      allBtns.forEach(b => (b.disabled = true));
+
+      const fb = document.getElementById("feedbackBox");
+      fb.classList.add("show");
+
+      if (idx === q.answerIndex) {
+        correctCount++;
+        score += POINTS_PER_QUESTION;
+        document.getElementById("scoreText").textContent = score;
+        clickedBtn.classList.add("correct");
+        fb.innerHTML = `<strong>✅ 答對了（+${POINTS_PER_QUESTION} 分）！</strong><br>${q.explain}`;
+      } else {
+        clickedBtn.classList.add("wrong");
+        allBtns[q.answerIndex].classList.add("correct");
+        fb.innerHTML = `<strong>💡 再接再厲！正確答案是 ${String.fromCharCode(65 + q.answerIndex)}</strong><br>${q.explain}`;
+      }
+
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.style.display = "block";
+      nextBtn.textContent = currentIdx === QUESTIONS.length - 1 ? "查看完賽成績 →" : "下一題 →";
+    }
+
+    function nextQuestion() {
+      if (currentIdx < QUESTIONS.length - 1) {
+        currentIdx++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      clearInterval(timerId);
+      const nameVal = document.getElementById("playerName").value.trim() || "食農闖關學員";
+      const timeStr = formatTime(secondsElapsed);
+      const finishedAt = new Date().toLocaleString("zh-TW");
+      const maxScore = QUESTIONS.length * POINTS_PER_QUESTION;
+
+      document.getElementById("stageArea").style.display = "none";
+      const res = document.getElementById("resultArea");
+      res.style.display = "block";
+
+      const summaryText = `【食農生活闖關成績（單元 1–3）】姓名：${nameVal}｜答對：${correctCount}/${QUESTIONS.length} 題（${score}/${maxScore} 分）｜花費時間：${timeStr}｜完成時間：${finishedAt}`;
+
+      res.innerHTML = `
+        <span class="badge">🎉 單元 1–3 闖關完成</span>
+        <h2>完賽成績紀錄單</h2>
+        <div class="certificate" id="certCard">
+          <p><strong>學員姓名：</strong>${escapeHtml(nameVal)}</p>
+          <p><strong>答對題數：</strong>${correctCount} / ${QUESTIONS.length} 題</p>
+          <p><strong>總得分：</strong>${score} / ${maxScore} 分</p>
+          <p><strong>闖關用時：</strong>${timeStr}</p>
+          <p><strong>完成時刻：</strong>${finishedAt}</p>
+          <p style="margin-bottom:0; color:#52606d; font-size:0.88em;">無心農場／劉惠敏 食農教育互動問答</p>
         </div>
-      `).join('');
-      updateMeta();
+        <div class="share-box">
+          <button class="btn btn-accent" type="button" onclick="copyResult(\`${escapeJs(summaryText)}\`)">📋 複製成績文字（可貼到 LINE）</button>
+          <button class="btn btn-secondary" type="button" onclick="location.reload()">🔄 再玩一次</button>
+        </div>
+        <p id="copyMsg" style="color:#166534; font-weight:700; margin-top:8px;"></p>
+      `;
     }
 
-    function toggleAnswer(idx) {
-      const el = document.getElementById(`ans-${idx}`);
-      el.classList.toggle('shown');
+    function copyResult(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        document.getElementById("copyMsg").textContent = "已複製成績文字，可直接貼到 LINE 群組分享（也可直接手機截圖傳送）！";
+      }).catch(() => {
+        document.getElementById("copyMsg").textContent = "請直接手機截圖此畫面，或長按上方成績文字複製分享。";
+      });
     }
 
-    function changeSlide(step) {
-      const next = currentSlide + step;
-      if (next < 0 || next >= slidesData.length) return;
-      document.getElementById(`slide-${currentSlide}`).classList.remove('active');
-      currentSlide = next;
-      document.getElementById(`slide-${currentSlide}`).classList.add('active');
-      updateMeta();
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
 
-    function updateMeta() {
-      document.getElementById('pageIndicator').innerText = `${currentSlide + 1} / ${slidesData.length}`;
-      document.getElementById('prevBtn').disabled = currentSlide === 0;
-      document.getElementById('nextBtn').disabled = currentSlide === slidesData.length - 1;
-      document.getElementById('scriptContent').innerText = slidesData[currentSlide].script;
-      document.getElementById('timeTag').innerText = `建議時間：${slidesData[currentSlide].time}`;
+    function escapeJs(str) {
+      return str.replace(/\\/g, "\\\\").replace(/`/g, "\\`").replace(/\$/g, "\\$");
     }
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === 'PageDown') changeSlide(1);
-      if (e.key === 'ArrowLeft' || e.key === 'PageUp') changeSlide(-1);
-    });
-
-    renderSlides();
+    renderQuestion();
   </script>
 </body>
 </html>
