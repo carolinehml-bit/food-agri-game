@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>食農生活闖關互動問答（單元 1–3）｜無心農場／劉惠敏</title>
+  <title>食農生活闖關互動問答（單元 1–3・15題）｜無心農場／劉惠敏</title>
   <style>
     :root {
       --bg: #f6f9f4;
@@ -277,12 +277,12 @@
   <div class="container">
     <header>
       <h1>🌿 食農生活闖關互動問答（單元 1–3）</h1>
-      <p>吃在地・食當季・三章一Q安心選・冰箱保鮮術｜挑戰關卡、記錄時間、分享成績</p>
+      <p>吃在地・食當季・三章一Q安心選・冰箱保鮮術｜共 15 題・挑戰關卡、記錄時間、分享成績</p>
     </header>
 
     <div class="toolbar">
       <div class="stats">
-        <span>關卡：<span id="qProgress">1 / 9</span></span>
+        <span>關卡：<span id="qProgress">1 / 15</span></span>
         <span>得分：<span id="scoreText">0</span></span>
         <span>時間：<span id="timerText">00:00</span></span>
       </div>
@@ -320,12 +320,12 @@
 
   <script>
     // ==========================================
-    // 單元 1–3 互動題庫（每單元 3 題，共 9 題）
+    // 單元 1–3 互動題庫（每單元 5 題，共 15 題）
     // ==========================================
     const QUESTIONS = [
-      // 【單元 1：節氣當令、食物里程與三章一Q】
+      // 【單元 1：節氣當令、食物里程與三章一Q（5 題）】
       {
-        tag: "單元 1（1/3）｜食物里程與在地食材",
+        tag: "單元 1（1/5）｜食物里程與在地食材",
         question: "同樣重量的食材，哪一種的「食物里程」較短、較符合吃在地食當季？",
         options: [
           "台灣在地當令採收的芭樂",
@@ -336,7 +336,7 @@
         explain: "在地當令食材運輸距離短、碳足跡較低，新鮮度與營養保留也更好。"
       },
       {
-        tag: "單元 1（2/3）｜三章一Q 安心標章",
+        tag: "單元 1（2/5）｜三章一Q 安心標章",
         question: "採買農產品時，想用手機掃描查詢生產者與產地資訊，應該找包裝上的哪一項？",
         options: [
           "隨意手寫的價格標籤",
@@ -347,7 +347,7 @@
         explain: "「三章一Q」包含有機農產品標章、產銷履歷（TAP）、CAS 優良農產品與台灣農產品生產追溯 QR Code。"
       },
       {
-        tag: "單元 1（3/3）｜四季當令蔬果",
+        tag: "單元 1（3/5）｜四季當令蔬果（秋冬）",
         question: "天氣轉涼、進入秋冬季節時，下列哪一種食材最符合當令盛產與日常煮湯？",
         options: [
           "白蘿蔔",
@@ -357,10 +357,32 @@
         answerIndex: 0,
         explain: "白蘿蔔是秋冬盛產的根莖蔬菜，水分充足、口感清甜，適合煮湯或燉煮。"
       },
-
-      // 【單元 2：原型食物與安心挑選】
       {
-        tag: "單元 2（1/3）｜原型食物辨識",
+        tag: "單元 1（4/5）｜四季當令蔬果（春夏）",
+        question: "下列哪一組食材比較貼近台灣春夏季節的常見當令蔬果？",
+        options: [
+          "草莓、高麗菜、白蘿蔔",
+          "小黃瓜、絲瓜、芒果",
+          "柿子、文旦、山藥"
+        ],
+        answerIndex: 1,
+        explain: "春夏氣溫較高，小黃瓜、絲瓜、苦瓜、芒果與鳳梨等都是常見的當令蔬果。"
+      },
+      {
+        tag: "單元 1（5/5）｜有機標章認識",
+        question: "「有機農產品標章」在栽培與管理上，主要強調下列哪一項做法？",
+        options: [
+          "不施用化學肥料與化學合成農藥，友善土地與生態",
+          "只要外皮看起來很亮晶晶就可以貼標章",
+          "只看包裝上的價格高低決定"
+        ],
+        answerIndex: 0,
+        explain: "有機農產品須依規定驗證，不施用化學肥料與合成農藥，重視土壤健康與生態友善。"
+      },
+
+      // 【單元 2：原型食物與安心挑選（5 題）】
+      {
+        tag: "單元 2（1/5）｜原型食物辨識",
         question: "下列哪一組食材最接近看得出原本樣貌的「原型食物」？",
         options: [
           "炸雞塊、貢丸、含糖手搖飲",
@@ -371,7 +393,7 @@
         explain: "原型食物加工程度低、保留食材原本樣貌，日常三餐多選原型食物能減少多餘油、鹽與糖。"
       },
       {
-        tag: "單元 2（2/3）｜豆製品聰明選",
+        tag: "單元 2（2/5）｜豆製品聰明選",
         question: "想在日常飲食中補充植物性蛋白質與鈣質，下列哪一種選擇較佳？",
         options: [
           "傳統鹽滷板豆腐",
@@ -382,7 +404,7 @@
         explain: "傳統鹽滷板豆腐由黃豆製成，油脂含量遠低於百頁豆腐，是日常補充蛋白質與鈣質的好選擇。"
       },
       {
-        tag: "單元 2（3/3）｜洗菜與食材處理",
+        tag: "單元 2（3/5）｜洗菜與食材處理",
         question: "清洗葉菜類或花椰菜時，下列哪一種做法比較能減少營養流失與表面附著物？",
         options: [
           "先整顆或整株用流動清水沖洗乾淨再切",
@@ -392,10 +414,32 @@
         answerIndex: 0,
         explain: "先清洗再切可減少切口吸收表面殘留物與水溶性營養流失，使用流動清水沖洗效果較好。"
       },
-
-      // 【單元 3：冰箱尋寶與保鮮術】
       {
-        tag: "單元 3（1/3）｜熟食冷藏時機",
+        tag: "單元 2（4/5）｜加工食品與原型比較",
+        question: "下列哪一種日常飲食調整，最能降低多餘鈉含量與食品添加物負擔？",
+        options: [
+          "把加工香腸、貢丸改成新鮮魚肉或板豆腐",
+          "每天三餐都搭配醃漬醬菜與重口味湯汁",
+          "用含糖果汁取代開水與無糖茶飲"
+        ],
+        answerIndex: 0,
+        explain: "以新鮮魚肉、蛋豆類等原型食材取代高度加工肉品，有助於減少多餘鹽分與添加物攝取。"
+      },
+      {
+        tag: "單元 2（5/5）｜食材新鮮度挑選",
+        question: "挑選帶殼玉米筍或當令根莖食材時，下列哪一種觀察方式比較實用？",
+        options: [
+          "留意帶殼玉米筍的殼與鬚是否新鮮翠綠、無明顯發霉或腐爛",
+          "只挑顏色最花俏、放了好幾天的軟爛食材",
+          "完全不看外觀，只要便宜就拿"
+        ],
+        answerIndex: 0,
+        explain: "挑選新鮮食材時，可觀察色澤、挺度與是否有異味或發霉腐敗，帶殼玉米筍保留外殼保鮮度較佳。"
+      },
+
+      // 【單元 3：冰箱尋寶與保鮮術（5 題）】
+      {
+        tag: "單元 3（1/5）｜熟食冷藏時機",
         question: "剛煮好、降溫至微溫不燙手的滷肉或熟食要放進冰箱冷藏，下列做法何者較妥當？",
         options: [
           "加蓋密封後盡快放入冷藏，並做到生熟分層",
@@ -406,7 +450,7 @@
         explain: "熟食降溫至不燙手即可加蓋密封放入冷藏，避免在室溫危險溫度帶久放導致細菌滋生。"
       },
       {
-        tag: "單元 3（2/3）｜生熟食分層保鮮",
+        tag: "單元 3（2/5）｜生熟食分層保鮮",
         question: "為什麼生肉或生海鮮在冰箱中不宜放在熟食或即食水果的「正上方」？",
         options: [
           "避免生食汁液或血水往下滴落，造成交叉污染",
@@ -417,7 +461,7 @@
         explain: "生熟分層可防止生食汁液滴落污染熟食或水果，是居家冰箱保存的重要食安習慣。"
       },
       {
-        tag: "單元 3（3/3）｜地瓜與洋蔥保存",
+        tag: "單元 3（3/5）｜地瓜與洋蔥保存",
         question: "整條未切開的地瓜與乾燥完整的洋蔥，一般居家保存較建議放在哪裡？",
         options: [
           "陰涼通風、乾燥的室溫處",
@@ -426,10 +470,31 @@
         ],
         answerIndex: 0,
         explain: "地瓜與乾燥洋蔥怕潮濕悶熱，放在陰涼通風處較不易發芽或腐壞（若已切開則需密封冷藏並盡快食用）。"
+      },
+      {
+        tag: "單元 3（4/5）｜先進先出與日期判讀",
+        question: "整理冰箱或食物櫃時，「先進先出」原則的意思是什麼？",
+        options: [
+          "較早買進、保存期限較近的食材放前面先吃完，新買的放後面",
+          "不管買多久，永遠先吃最新買進來的食物",
+          "把所有食物混在一起不看日期"
+        ],
+        answerIndex: 0,
+        explain: "落實「先進先出」並定期查看有效日期，能大幅減少食材放到過期或忘記吃而浪費。"
+      },
+      {
+        tag: "單元 3（5/5）｜冰箱容量與葉菜保存",
+        question: "關於冰箱收納與葉菜保鮮，下列哪一項做法較為適當？",
+        options: [
+          "冰箱約七至八分滿維持冷氣流通，葉菜適度包覆吸油面紙／餐巾紙再裝袋冷藏",
+          "把冰箱塞到完全沒有縫隙，越擠越保鮮",
+          "所有食材全部不加蓋裸放進冷藏室"
+        ],
+        answerIndex: 0,
+        explain: "冰箱維持適當空間讓冷氣流通，並做好密封與吸濕管理，有助於延長食材保鮮並減少浪費。"
       }
     ];
 
-    const POINTS_PER_QUESTION = Math.round(100 / QUESTIONS.length);
     let currentIdx = 0;
     let score = 0;
     let correctCount = 0;
@@ -488,13 +553,13 @@
 
       if (idx === q.answerIndex) {
         correctCount++;
-        score += POINTS_PER_QUESTION;
+        score += 10;
         document.getElementById("scoreText").textContent = score;
         clickedBtn.classList.add("correct");
 
         popupBox.classList.remove("is-wrong");
         popupStatus.className = "popup-status ok";
-        popupStatus.textContent = `✅ 答對了！（+${POINTS_PER_QUESTION} 分）`;
+        popupStatus.textContent = "✅ 答對了！（+10 分）";
       } else {
         clickedBtn.classList.add("wrong");
         allBtns[q.answerIndex].classList.add("correct");
@@ -524,16 +589,16 @@
       const nameVal = document.getElementById("playerName").value.trim() || "食農闖關學員";
       const timeStr = formatTime(secondsElapsed);
       const finishedAt = new Date().toLocaleString("zh-TW");
-      const maxScore = QUESTIONS.length * POINTS_PER_QUESTION;
+      const maxScore = QUESTIONS.length * 10;
 
       document.getElementById("stageArea").style.display = "none";
       const res = document.getElementById("resultArea");
       res.style.display = "block";
 
-      const summaryText = `【食農生活闖關成績（單元 1–3）】姓名：${nameVal}｜答對：${correctCount}/${QUESTIONS.length} 題（${score}/${maxScore} 分）｜花費時間：${timeStr}｜完成時間：${finishedAt}`;
+      const summaryText = `【食農生活闖關成績（單元 1–3・15題）】姓名：${nameVal}｜答對：${correctCount}/${QUESTIONS.length} 題（${score}/${maxScore} 分）｜花費時間：${timeStr}｜完成時間：${finishedAt}`;
 
       res.innerHTML = `
-        <span class="badge">🎉 單元 1–3 闖關完成</span>
+        <span class="badge">🎉 單元 1–3（15 題）闖關完成</span>
         <h2>完賽成績紀錄單</h2>
         <div class="certificate" id="certCard">
           <p><strong>學員姓名：</strong>${escapeHtml(nameVal)}</p>
